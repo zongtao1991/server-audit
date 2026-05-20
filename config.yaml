@@ -1,0 +1,21 @@
+# 等保三级服务器安全审计 - 配置文件
+# 使用前请修改服务器连接信息
+
+servers:
+  - host: 192.168.1.10
+    port: 22
+    username: root
+    # password: "your_password"    # 密码认证（二选一）
+    key_file: ~/.ssh/id_rsa        # 密钥认证（优先）
+    name: "Web服务器-01"
+
+  - host: 192.168.1.11
+    port: 22
+    username: root
+    password: "your_password"
+    name: "DB服务器-01"
+
+settings:
+  timeout: 30          # SSH 连接超时（秒）
+  parallel: 4          # 并发探测数
+  output_dir: ./reports
